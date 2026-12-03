@@ -61,6 +61,25 @@ def test_readme_quick_start_routes_agents_through_live_publication_gates():
     assert "install.md" in quick_start
 
 
+def test_direct_and_core_managed_install_steps_are_separate():
+    root = Path(__file__).parents[1]
+    text = (root / "install.md").read_text(encoding="utf-8")
+    quick = text.split("## Agent quick path", 1)[1].split("## Manual path", 1)[0]
+    direct = quick.split("### Direct PyPI install", 1)[1].split("### Core-managed install", 1)[0]
+    managed = quick.split("### Core-managed install", 1)[1].split("Enable WAAPI", 1)[0]
+
+    assert "python -m pip install --upgrade dcc-mcp-wwise" in direct
+    assert "python -m pip install --upgrade dcc-mcp-wwise" not in managed
+    assert (
+        "dccmcp install --dcc-type wwise --version <catalog-version> --python <python-path> --json"
+        in managed
+    )
+    assert "--version <catalog-version> --python <python-path> --execute --json" in managed
+    assert "verifies the" in managed and "pinned wheel digest" in managed
+    upgrade = text.split("## Upgrade", 1)[1].split("## Uninstall", 1)[0]
+    assert "Do not use the unpinned PyPI upgrade command for that path" in " ".join(upgrade.split())
+
+
 def test_ci_runs_the_public_doctor_contract_smoke():
     workflow = (Path(__file__).parents[1] / ".github" / "workflows" / "ci.yml").read_text(
         encoding="utf-8"

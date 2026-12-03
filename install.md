@@ -50,14 +50,33 @@ tracking.
 
 ## Agent quick path
 
-First confirm that the PyPI project JSON resolves the intended non-yanked wheel
-and sdist. This is the direct-wheel gate; for a Core-managed install, also
-check that the digest-pinned catalog entry matches the intended version. Only
-after the applicable gate passes, install the wheel:
+### Direct PyPI install
+
+Confirm the PyPI project JSON resolves the intended non-yanked wheel and sdist.
+For a direct install of the latest PyPI release, run:
 
 ```text
 python -m pip install --upgrade dcc-mcp-wwise
 ```
+
+This command is unpinned and is not the Core-managed installation path.
+
+### Core-managed install
+
+Check the active Core catalog entry and confirm its version, wheel URL and
+SHA-256 match the release you intend to install. First review the plan, then
+execute it with the same catalog version and interpreter:
+
+```text
+dccmcp install --dcc-type wwise --version <catalog-version> --python <python-path> --json
+dccmcp install --dcc-type wwise --version <catalog-version> --python <python-path> --execute --json
+```
+
+Replace the placeholders with the selected catalog version and target Python
+interpreter. Core resolves the catalog again at execution and verifies the
+pinned wheel digest. If the intended release is not the catalog entry, do not
+run the unpinned PyPI command as a Core-managed install; wait for the matching
+catalog entry or choose the direct PyPI path explicitly.
 
 Enable WAAPI in the intended Wwise project. A probe without a PID is deliberately
 preflight-only:
@@ -151,13 +170,18 @@ dcc-mcp-cli call <returned-tool-slug> --json '{}' --wait
 
 ## Upgrade
 
-Once the PyPI project JSON proves that the intended wheel is published, stop
-the adapter, upgrade it, and re-run doctor before restarting:
+Stop the adapter before upgrading. For a direct PyPI install, confirm the
+intended wheel and sdist are non-yanked in PyPI project JSON, then upgrade and
+re-run doctor:
 
 ```text
 python -m pip install --upgrade dcc-mcp-wwise
 dcc-mcp-wwise doctor --json --host-pid PID
 ```
+
+For a Core-managed install, review and execute the Core-managed plan above with
+the intended catalog version and the same target interpreter, then re-run
+doctor. Do not use the unpinned PyPI upgrade command for that path.
 
 Upgrade Wwise separately with Audiokinetic Launcher. The adapter never replaces
 or downloads Wwise. Reconfirm the configured endpoint and exact process after a

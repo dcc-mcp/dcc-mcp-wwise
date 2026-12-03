@@ -59,10 +59,15 @@ configuration is an external repository gate and is not established by
 repository code. This release workflow has not been validated against a real
 Wwise Authoring/WAAPI session.
 
+For a **direct PyPI install**, run:
+
 ```text
 python -m pip install --upgrade dcc-mcp-wwise
 dcc-mcp-wwise doctor --json
 ```
+
+For a Core-managed install, use the catalog-pinned plan and execution steps in
+[install.md](install.md#core-managed-install), not the unpinned pip command.
 
 The PID-less probe is preflight-only. Bind verification and the service to the
 same independently observed Wwise process before claiming readiness:
