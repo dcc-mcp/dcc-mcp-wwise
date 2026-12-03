@@ -7,8 +7,11 @@ before changing an installation.
 > [!IMPORTANT]
 > Do not infer publication from a source version or GitHub tag. Require
 > `https://pypi.org/pypi/dcc-mcp-wwise/json` to resolve the intended non-yanked
-> wheel and sdist before using the PyPI commands below. The Core catalog entry
-> is still pending and must separately land with an immutable URL and SHA-256.
+> wheel and sdist before using the PyPI commands below. As of 2026-12-03, the
+> [Core catalog](https://github.com/dcc-mcp/dcc-mcp-core/blob/23fd89481706a8cfad3488adf3c13516a1453252/dcc-mcp-catalog.yml#L630-L645)
+> lists a digest-pinned 0.1.6 wheel, while PyPI offers 0.1.8. For a
+> Core-managed install, check the catalog version and digest for the intended
+> release rather than assuming it installs the latest PyPI version.
 > PyPI Trusted Publisher configuration is an external repository gate and is
 > not established by repository code; repository CI cannot prove that account
 > configuration. This release workflow has not been validated against a real
@@ -48,9 +51,9 @@ tracking.
 ## Agent quick path
 
 First confirm that the PyPI project JSON resolves the intended non-yanked wheel
-and sdist. This is the direct-wheel gate; a Core-managed install must also wait
-for the separate digest-pinned catalog entry. Only after the applicable gate
-passes, install the wheel:
+and sdist. This is the direct-wheel gate; for a Core-managed install, also
+check that the digest-pinned catalog entry matches the intended version. Only
+after the applicable gate passes, install the wheel:
 
 ```text
 python -m pip install --upgrade dcc-mcp-wwise
@@ -162,9 +165,10 @@ Wwise upgrade.
 
 ## Uninstall
 
-Stop the adapter first with Ctrl+C or SIGTERM. `stop_server()` unregisters the
-session-scoped **DCC-MCP** menu and disconnects its WAAPI subscription; no Wwise
-user configuration is retained. Then remove the installed wheel:
+Stop the adapter first with Ctrl+C or SIGTERM. `stop_server()` attempts to
+unregister the session-scoped **DCC-MCP** menu and disconnect its WAAPI client.
+Cleanup errors are logged and may leave menu commands behind; see troubleshooting.
+Then remove the installed wheel:
 
 ```text
 python -m pip uninstall dcc-mcp-wwise
@@ -191,5 +195,6 @@ the operator.
   to raw scripting or UI automation.
 - Multiple Wwise processes: pass the PID for the intended project explicitly.
 - Session menu remains after an abnormal adapter termination: restart the
-  adapter against the same project and stop it normally; startup unregisters
-  stale adapter-owned command IDs before registering the current session.
+  adapter against the same project and stop it normally; startup attempts to
+  unregister stale adapter-owned command IDs before registering the current
+  session. Check the adapter logs if registration or cleanup fails.

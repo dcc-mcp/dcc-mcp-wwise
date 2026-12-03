@@ -15,9 +15,9 @@ progressively loaded tools for project inspection, Sound SFX and Music Segment
 imports, Random/Sequence Containers, Events, properties and references,
 Switch/State-driven SFX and music, RTPC curves, connected-game profiler
 sessions, SoundBank/ProjectInfo reconciliation, Work Unit source control,
-saves, and bounded audible previews. While the adapter is connected, Wwise also exposes a
+saves, and bounded audible previews. The adapter attempts to register a
 session-scoped **DCC-MCP** menu for the project repository and playable audio
-showcase.
+showcase. It can continue without the menu if registration fails.
 
 ![Wwise typed gameplay-audio workflow](showcase/wwise-workflow.webp)
 
@@ -51,8 +51,10 @@ Authoring API** enabled, Python 3.10+, and `dcc-mcp-core` 0.20.14+.
 Do not infer publication from a source version or release tag. Require the
 version-independent [PyPI project JSON](https://pypi.org/pypi/dcc-mcp-wwise/json)
 to resolve the intended non-yanked wheel and sdist before using the command
-below. The Core catalog entry is still pending, so catalog installation must
-remain disabled until Core lands a digest-pinned entry. PyPI Trusted Publisher
+below. As of 2026-12-03, the [Core catalog](https://github.com/dcc-mcp/dcc-mcp-core/blob/23fd89481706a8cfad3488adf3c13516a1453252/dcc-mcp-catalog.yml#L630-L645)
+lists a digest-pinned 0.1.6 wheel, while PyPI offers 0.1.8. For a Core-managed
+install, check the catalog version and digest for the intended release rather
+than assuming it installs the latest PyPI version. PyPI Trusted Publisher
 configuration is an external repository gate and is not established by
 repository code. This release workflow has not been validated against a real
 Wwise Authoring/WAAPI session.

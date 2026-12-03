@@ -30,7 +30,9 @@ def test_install_runbook_is_wheel_first_platform_complete_and_honest_about_publi
     assert "DCC_MCP_WWISE_WAAPI_ALLOWED_HOSTS" in text
     assert "https://pypi.org/pypi/dcc-mcp-wwise/json" in text
     assert "PyPI Trusted Publisher" in text
-    assert "Core catalog entry is still pending" in normalized
+    assert "digest-pinned" in normalized
+    assert "latest PyPI version" in normalized
+    assert "check the catalog version and digest" in normalized
     assert "not established by repository code" in normalized
     assert "not been validated against a real Wwise Authoring/WAAPI session" in normalized
     assert "no adapter-managed external binary cache" in text
@@ -48,7 +50,9 @@ def test_readme_quick_start_routes_agents_through_live_publication_gates():
     normalized = " ".join(quick_start.split())
 
     assert "https://pypi.org/pypi/dcc-mcp-wwise/json" in quick_start
-    assert "Core catalog entry is still pending" in normalized
+    assert "digest-pinned" in normalized
+    assert "latest PyPI version" in normalized
+    assert "check the catalog version and digest" in normalized
     assert "not been validated against a real Wwise Authoring/WAAPI session" in normalized
     assert "dcc-mcp-wwise doctor --json" in quick_start
     assert "dcc-mcp-wwise verify --json" in quick_start
