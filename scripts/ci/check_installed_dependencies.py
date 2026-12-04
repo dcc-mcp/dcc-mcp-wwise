@@ -9,7 +9,7 @@ from packaging.requirements import Requirement
 from packaging.specifiers import SpecifierSet
 from packaging.version import Version
 
-CORE_SPECIFIER = SpecifierSet(">=0.20.14,<1.0.0")
+CORE_SPECIFIER = SpecifierSet(">=0.22.2,<1.0.0")
 WAAPI_VERSION = Version("0.8.1")
 
 

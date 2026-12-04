@@ -46,7 +46,29 @@ Re-run the generator after changing the catalog.
 ## Quick start
 
 Requirements: Wwise 2024.1+ with **Project > User Preferences > Enable Wwise
-Authoring API** enabled, Python 3.10+, and `dcc-mcp-core` 0.20.14+.
+Authoring API** enabled, Python 3.10+, and `dcc-mcp-core` 0.22.2+.
+
+For DCC-MCP users, install the official `dccmcp` CLI first. It is the standard
+installation, discovery, and enablement path for adapters and skills. The
+`dcc-mcp-cli` executable remains the compatibility name for existing setups.
+Review the installer before running it:
+
+```bash
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
+dccmcp --version
+```
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+dccmcp --version
+```
+
+Package manager routes are `winget install --id DccMcp.DccMcpCli --exact` on
+Windows and `brew tap dcc-mcp/tap && brew install dccmcp` on macOS.
 
 Do not infer publication from a source version or release tag. Require the
 version-independent [PyPI project JSON](https://pypi.org/pypi/dcc-mcp-wwise/json)
@@ -81,11 +103,11 @@ dcc-mcp-wwise --host-pid $wwisePid
 Control always follows the typed CLI flow:
 
 ```powershell
-dcc-mcp-cli list
-dcc-mcp-cli search --query "Wwise project info" --dcc-type wwise
-dcc-mcp-cli load-skill wwise-project --dcc-type wwise
-dcc-mcp-cli describe <returned-tool-slug>
-dcc-mcp-cli call <returned-tool-slug> --json '{}' --wait
+dccmcp list
+dccmcp search --query "Wwise project info" --dcc-type wwise
+dccmcp load-skill wwise-project --dcc-type wwise
+dccmcp describe <returned-tool-slug>
+dccmcp call <returned-tool-slug> --json '{}' --wait
 ```
 
 See [install.md](install.md) for publication gates, Windows/macOS/Linux setup,
@@ -111,7 +133,7 @@ and team source control.
 ## Runtime shape
 
 ```text
-dcc-mcp-cli -> DCC-MCP gateway -> dcc-mcp-wwise -> official waapi-client -> Wwise
+dccmcp -> DCC-MCP gateway -> dcc-mcp-wwise -> official waapi-client -> Wwise
 ```
 
 The adapter does not embed Python into Wwise, create another gateway, or expose

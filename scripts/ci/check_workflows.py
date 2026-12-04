@@ -524,11 +524,11 @@ def validate_ci(document: Mapping[str, Any]) -> None:
     matrix = _mapping(
         _mapping(dependency.get("strategy"), "dependency strategy").get("matrix"), "matrix"
     )
-    if matrix.get("core-version") != ["0.20.14", "latest"]:
+    if matrix.get("core-version") != ["0.22.2", "latest"]:
         raise ValueError("CI must test exact Core floor and latest allowed lanes")
     runs = "\n".join(str(step.get("run", "")) for step in _steps(dependency, "dependency-contract"))
     for required in (
-        'CORE_REQUIREMENT="dcc-mcp-core>=0.20.14,<1.0.0"',
+        'CORE_REQUIREMENT="dcc-mcp-core>=0.22.2,<1.0.0"',
         'CORE_REQUIREMENT="dcc-mcp-core==$CORE_VERSION"',
         '"waapi-client==0.8.1"',
         "python scripts/ci/check_installed_dependencies.py",

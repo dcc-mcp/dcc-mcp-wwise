@@ -22,7 +22,7 @@ before changing an installation.
 - Audiokinetic Wwise Authoring 2024.1 or newer.
 - **Enable Wwise Authoring API** in **Project > User Preferences**.
 - Python 3.10 or newer outside Wwise.
-- `dcc-mcp-core>=0.20.14,<1.0.0` in the adapter environment.
+- `dcc-mcp-core>=0.22.2,<1.0.0` in the adapter environment.
 - The default loopback endpoint `ws://127.0.0.1:8080/waapi`, or an
   operator-secured remote `wss://` endpoint whose hostname is listed in
   `DCC_MCP_WWISE_WAAPI_ALLOWED_HOSTS`.
@@ -47,6 +47,30 @@ Linux remote verification is preflight-only. The long-lived adapter service is
 bound to a local Wwise Authoring PID, so run that service beside Wwise on
 Windows or macOS rather than inventing a remote PID or weakening host lifetime
 tracking.
+
+## Standard CLI path
+
+Install the official `dccmcp` CLI first. It is the standard installation,
+discovery, and enablement path for adapters and skills. The `dcc-mcp-cli`
+executable remains the compatibility name for existing setups. Review the
+installer before running it:
+
+```bash
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
+dccmcp --version
+```
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+dccmcp --version
+```
+
+Package manager routes are `winget install --id DccMcp.DccMcpCli --exact` on
+Windows and `brew tap dcc-mcp/tap && brew install dccmcp` on macOS.
 
 ## Agent quick path
 
@@ -161,11 +185,11 @@ the configured client; it does not modify the Wwise project.
 After starting the adapter, the existing DCC-MCP discovery smoke is:
 
 ```text
-dcc-mcp-cli list
-dcc-mcp-cli search --query "Wwise WAAPI ping" --dcc-type wwise
-dcc-mcp-cli load-skill wwise-project --dcc-type wwise
-dcc-mcp-cli describe <returned-tool-slug>
-dcc-mcp-cli call <returned-tool-slug> --json '{}' --wait
+dccmcp list
+dccmcp search --query "Wwise WAAPI ping" --dcc-type wwise
+dccmcp load-skill wwise-project --dcc-type wwise
+dccmcp describe <returned-tool-slug>
+dccmcp call <returned-tool-slug> --json '{}' --wait
 ```
 
 ## Upgrade

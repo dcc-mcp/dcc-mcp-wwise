@@ -25,7 +25,7 @@ def _fake_doctor_host_boundaries(monkeypatch):
     monkeypatch.setattr(waapi, "get_wwise_info", in_process_get_info)
 
 
-def test_install_contract_is_owned_by_formal_core_02014() -> None:
+def test_install_contract_is_owned_by_formal_core_0222() -> None:
     from dcc_mcp_core.deployment import (
         INSTALL_EXIT_OK,
         INSTALL_EXIT_PREFLIGHT,
@@ -35,7 +35,7 @@ def test_install_contract_is_owned_by_formal_core_02014() -> None:
 
     from dcc_mcp_wwise import doctor
 
-    assert doctor.MIN_CORE_VERSION == "0.20.14"
+    assert doctor.MIN_CORE_VERSION == "0.22.2"
     # The report field tracks the const the published schema pins, not the
     # revision of the schema *artifact*: the two are separate counters.
     assert (
@@ -352,7 +352,7 @@ def test_public_doctor_uses_typed_get_info_to_prove_waapi_is_usable(monkeypatch,
     assert report["checks"]["core"] == {
         "success": True,
         "version": report["core_version"],
-        "minimum": "0.20.14",
+        "minimum": "0.22.2",
     }
     assert report["checks"]["runtime"] == {
         "success": True,
@@ -901,7 +901,7 @@ def test_doctor_rejects_old_core_before_contacting_waapi(monkeypatch, capsys):
     assert report["checks"]["core"] == {
         "success": False,
         "version": "0.20.13",
-        "minimum": "0.20.14",
+        "minimum": "0.22.2",
     }
     assert report["verify"]["failure_stage"] == "core"
     assert report["next_steps"][0]["command"][0] == sys.executable

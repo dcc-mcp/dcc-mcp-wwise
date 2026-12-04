@@ -46,10 +46,10 @@ def verify(path: Path) -> None:
         dependencies = [Requirement(value) for value in metadata.get_all("Requires-Dist", [])]
         core = [requirement for requirement in dependencies if requirement.name == "dcc-mcp-core"]
         if len(core) != 1 or str(core[0].specifier) not in {
-            ">=0.20.14,<1.0.0",
-            "<1.0.0,>=0.20.14",
+            ">=0.22.2,<1.0.0",
+            "<1.0.0,>=0.22.2",
         }:
-            raise SystemExit("wheel does not require formal dcc-mcp-core 0.20.14")
+            raise SystemExit("wheel does not require formal dcc-mcp-core 0.22.2")
         waapi = [requirement for requirement in dependencies if requirement.name == "waapi-client"]
         if len(waapi) != 1 or str(waapi[0].specifier) not in {">=0.8.1,<0.9", "<0.9,>=0.8.1"}:
             raise SystemExit("wheel does not bind the audited waapi-client 0.8 line")
