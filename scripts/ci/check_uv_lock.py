@@ -16,7 +16,7 @@ except ModuleNotFoundError:  # pragma: no cover - Python 3.10
 
 
 ROOT_NAME = "dcc-mcp-wwise"
-CORE_SPECIFIER = ">=0.20.14,<1.0.0"
+CORE_SPECIFIER = ">=0.22.2,<1.0.0"
 WAAPI_SPECIFIER = ">=0.8.1,<0.9"
 WAAPI_VERSION = "0.8.1"
 FINAL_VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\Z")

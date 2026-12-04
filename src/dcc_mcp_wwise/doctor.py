@@ -65,7 +65,7 @@ def _report_schema_version() -> int:
 
 SCHEMA_VERSION = _report_schema_version()
 
-MIN_CORE_VERSION = "0.20.14"
+MIN_CORE_VERSION = "0.22.2"
 MIN_WWISE_VERSION = "2024.1"
 MIN_WAAPI_CLIENT_VERSION = "0.8.1"
 MAX_WAAPI_CLIENT_VERSION = "0.9"
