@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.9](https://github.com/dcc-mcp/dcc-mcp-wwise/compare/v0.1.8...v0.1.9) (2026-12-04)
+
+
+### Documentation
+
+* align CLI setup and core baseline ([#49](https://github.com/dcc-mcp/dcc-mcp-wwise/issues/49)) ([8624611](https://github.com/dcc-mcp/dcc-mcp-wwise/commit/8624611adbc28fa23a8145c2f9173e3e5454564b))
+* clarify Wwise catalog and menu status ([99dd2a7](https://github.com/dcc-mcp/dcc-mcp-wwise/commit/99dd2a7a13906534a0afc92f0cfcf8e2206f5595))
+* refresh the generated DCC-MCP host matrix pointer ([ba4d25f](https://github.com/dcc-mcp/dcc-mcp-wwise/commit/ba4d25fc65e61deb29f0d7dd8d5efe42770a1336))
+* refresh the generated DCC-MCP host matrix pointer ([60fe7c6](https://github.com/dcc-mcp/dcc-mcp-wwise/commit/60fe7c600edb4dc7bd999410a61f9b1c9b0d2d8c))
+* refresh the generated DCC-MCP host matrix pointer ([#47](https://github.com/dcc-mcp/dcc-mcp-wwise/issues/47)) ([067ff58](https://github.com/dcc-mcp/dcc-mcp-wwise/commit/067ff5852679e9b7f124cdd2aa55826fbdad35e6))
+* separate Wwise installation paths ([e746047](https://github.com/dcc-mcp/dcc-mcp-wwise/commit/e746047832c6f175cb23eaff33356a67349972c8))
+
 ## [0.1.8](https://github.com/dcc-mcp/dcc-mcp-wwise/compare/v0.1.7...v0.1.8) (2026-10-12)
 
 
