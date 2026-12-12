@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "dcc-mcp-wwise"
 version = "0.1.8"
-description = "Typed DCC-MCP adapter for Audiokinetic Wwise authoring through WAAPI"
+description = "DCC Buddy for Wwise — Work with Wwise Authoring through MCP and WAAPI"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }

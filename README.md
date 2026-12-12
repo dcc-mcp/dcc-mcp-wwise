@@ -1,14 +1,13 @@
-# dcc-mcp-wwise
+# DCC Buddy for Wwise
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dcc-mcp-wwise-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/dcc-mcp-wwise.svg">
-    <img src="docs/assets/dcc-mcp-wwise.svg" alt="DCC-MCP · WWISE" width="600">
+    <img src="docs/assets/dcc-mcp-wwise.svg" alt="DCC Buddy for Wwise" width="600">
   </picture>
 </p>
 
-Typed [DCC-MCP](https://github.com/dcc-mcp/dcc-mcp-core) adapter for
+Typed [DCC Buddy](https://github.com/dcc-mcp/dcc-mcp-core) adapter for
 Audiokinetic Wwise Authoring. It connects to Wwise's official loopback WAAPI
 endpoint, binds discovery to the concrete Wwise process, and exposes
 progressively loaded tools for project inspection, Sound SFX and Music Segment
@@ -16,7 +15,7 @@ imports, Random/Sequence Containers, Events, properties and references,
 Switch/State-driven SFX and music, RTPC curves, connected-game profiler
 sessions, SoundBank/ProjectInfo reconciliation, Work Unit source control,
 saves, and bounded audible previews. The adapter attempts to register a
-session-scoped **DCC-MCP** menu for the project repository and playable audio
+session-scoped **DCC Buddy** menu for the project repository and playable audio
 showcase. It can continue without the menu if registration fails.
 
 ![Wwise typed gameplay-audio workflow](showcase/wwise-workflow.webp)
@@ -25,14 +24,14 @@ _Illustrative workflow generated with OpenAI ImageGen from the retained source i
 
 <!-- dcc-mcp-coverage-pointer:start -->
 <!-- Generated from dcc-mcp-catalog.yml by scripts/generate_adapter_pointer.py in dcc-mcp/dcc-mcp-core. Do not edit by hand. -->
-## Part of the DCC-MCP host matrix
+## Part of the DCC Buddy host matrix
 
 **dcc-mcp-wwise** — Audiokinetic Wwise Authoring adapter with typed WAAPI project,
 audio, SoundBank, and profiler workflows.
 
-It is one of **49 host adapters** in the DCC-MCP catalog. Every adapter speaks the same
-MCP protocol and builds on the same core runtime contract; each one exposes the tools
-its own host needs on top of that.
+It is one of **49 host adapters** in the DCC Buddy catalog. Every adapter speaks the
+same MCP protocol and builds on the same core runtime contract; each one exposes the
+tools its own host needs on top of that.
 
 - [All host adapters and install metadata](https://dcc-mcp.github.io/ecosystem)
 - [Host matrix on the core README](https://github.com/dcc-mcp/dcc-mcp-core#readme)
@@ -48,7 +47,7 @@ Re-run the generator after changing the catalog.
 Requirements: Wwise 2024.1+ with **Project > User Preferences > Enable Wwise
 Authoring API** enabled, Python 3.10+, and `dcc-mcp-core` 0.22.2+.
 
-For DCC-MCP users, install the official `dccmcp` CLI first. It is the standard
+For DCC Buddy users, install the official `dccmcp` CLI first. It is the standard
 installation, discovery, and enablement path for adapters and skills. The
 `dcc-mcp-cli` executable remains the compatibility name for existing setups.
 Review the installer before running it:
@@ -133,7 +132,7 @@ and team source control.
 ## Runtime shape
 
 ```text
-dccmcp -> DCC-MCP gateway -> dcc-mcp-wwise -> official waapi-client -> Wwise
+dccmcp -> DCC Buddy gateway -> dcc-mcp-wwise -> official waapi-client -> Wwise
 ```
 
 The adapter does not embed Python into Wwise, create another gateway, or expose
