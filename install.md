@@ -1,5 +1,10 @@
 # Installing dcc-mcp-wwise
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-wwise-icon-dark.svg">
+  <img align="right" src="docs/assets/dcc-buddy-wwise-icon.svg" width="32" height="32" alt="">
+</picture>
+
 This is the canonical standalone adapter runbook. Agents should read the
 [raw file](https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-wwise/main/install.md)
 before changing an installation.
@@ -136,7 +141,7 @@ dcc-mcp-wwise --host-pid "$wwise_pid"
    and add only that hostname to `DCC_MCP_WWISE_WAAPI_ALLOWED_HOSTS`.
 5. Run doctor and verify. They make only the typed
    `ak.wwise.core.getInfo` call through the official client; they do not start
-   the DCC-MCP server or register the session menu.
+   the DCC Buddy server or register the session menu.
 6. Resolve the exact Wwise PID and start `dcc-mcp-wwise --host-pid PID`.
 
 Step 6 runs on the Windows or macOS Wwise machine. A Linux verifier stops after
@@ -182,7 +187,7 @@ Failures contain `failure_stage`, `failure_type`, `failure_reason`, and one mach
 `next_steps[].command`. Connection success proves WAAPI is enabled and permits
 the configured client; it does not modify the Wwise project.
 
-After starting the adapter, the existing DCC-MCP discovery smoke is:
+After starting the adapter, the existing DCC Buddy discovery smoke is:
 
 ```text
 dccmcp list
@@ -214,7 +219,7 @@ Wwise upgrade.
 ## Uninstall
 
 Stop the adapter first with Ctrl+C or SIGTERM. `stop_server()` attempts to
-unregister the session-scoped **DCC-MCP** menu and disconnect its WAAPI client.
+unregister the session-scoped **DCC Buddy** menu and disconnect its WAAPI client.
 Cleanup errors are logged and may leave menu commands behind; see troubleshooting.
 Then remove the installed wheel:
 

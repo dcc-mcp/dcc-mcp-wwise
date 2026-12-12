@@ -3,3 +3,9 @@
 scripts/ci/*.py text eol=lf
 tools/*.py text eol=lf
 tests/*.py text eol=lf
+
+# Keep the reviewed adapter SVG bytes stable across checkouts.
+/docs/assets/dcc-mcp-wwise.svg text eol=lf
+/docs/assets/dcc-mcp-wwise-dark.svg text eol=lf
+/docs/assets/dcc-buddy-wwise-icon.svg text eol=lf
+/docs/assets/dcc-buddy-wwise-icon-dark.svg text eol=lf

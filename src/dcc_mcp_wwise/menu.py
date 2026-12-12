@@ -1,4 +1,4 @@
-"""Session-scoped DCC-MCP menu for Wwise Authoring."""
+"""Session-scoped DCC Buddy menu for Wwise Authoring."""
 
 from __future__ import annotations
 
@@ -17,12 +17,12 @@ _COMMANDS = [
     {
         "id": "dcc_mcp.wwise.repository",
         "displayName": "Project Repository",
-        "mainMenu": {"basePath": "DCC-MCP"},
+        "mainMenu": {"basePath": "DCC Buddy"},
     },
     {
         "id": "dcc_mcp.wwise.audio_showcase",
         "displayName": "Audio Showcase",
-        "mainMenu": {"basePath": "DCC-MCP"},
+        "mainMenu": {"basePath": "DCC Buddy"},
     },
 ]
 
@@ -52,7 +52,7 @@ class WwiseMenu:
                     client.disconnect()
                 except Exception as cleanup_exc:
                     _LOGGER.debug("Wwise menu cleanup failed (%s)", type(cleanup_exc).__name__)
-            raise RuntimeError("Could not register the Wwise DCC-MCP menu") from exc
+            raise RuntimeError("Could not register the Wwise DCC Buddy menu") from exc
         self._client = client
         self._subscription = subscription
 
@@ -70,7 +70,7 @@ class WwiseMenu:
             if subscription is not None:
                 client.unsubscribe(subscription)
         except Exception as exc:
-            _LOGGER.warning("Could not remove the Wwise DCC-MCP menu (%s)", type(exc).__name__)
+            _LOGGER.warning("Could not remove the Wwise DCC Buddy menu (%s)", type(exc).__name__)
         finally:
             try:
                 client.disconnect()

@@ -128,7 +128,7 @@ class WwiseMcpServer(DccServerBase):
         try:
             self._menu.start()
         except RuntimeError as exc:
-            _LOGGER.warning("Wwise started without the DCC-MCP menu (%s)", type(exc).__name__)
+            _LOGGER.warning("Wwise started without the DCC Buddy menu (%s)", type(exc).__name__)
         return handle
 
     def stop(self) -> None:

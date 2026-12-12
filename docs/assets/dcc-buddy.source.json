@@ -1,0 +1,31 @@
+{
+  "product": "DCC Buddy",
+  "host": "wwise",
+  "source": "dcc-mcp/artwork",
+  "revision": "93d5f7b55ddb6877c1e3857d3e64252e6b17d667",
+  "version": "0.2.0-rc.1",
+  "manifest": "studio/adapters/manifest.json",
+  "manifestSha256": "29e3a18cd433cdf2c53e8a2fc39cbd134d61b2cbda1989c59490e35a804f4e74",
+  "assets": [
+    {
+      "path": "docs/assets/dcc-mcp-wwise.svg",
+      "source": "studio/adapters/wwise/lockup-light.svg",
+      "sha256": "e60b0be960498d38d0cbc4728b5dfe7915afc73435ea271c8543765095207ae2"
+    },
+    {
+      "path": "docs/assets/dcc-mcp-wwise-dark.svg",
+      "source": "studio/adapters/wwise/lockup-dark.svg",
+      "sha256": "8f4384df457ec567e6caa07e50e52520190b9f85b3b72a4004fae5c7b0243b0c"
+    },
+    {
+      "path": "docs/assets/dcc-buddy-wwise-icon.svg",
+      "source": "studio/adapters/wwise/icon-light.svg",
+      "sha256": "5cd442e632b8dea45bea7d7f0a20d05d1a3fc2ab74202cfbc9578133b229c72b"
+    },
+    {
+      "path": "docs/assets/dcc-buddy-wwise-icon-dark.svg",
+      "source": "studio/adapters/wwise/icon-dark.svg",
+      "sha256": "06af4afabf581a3ff2b0699f001c8f528c1edee625fd870066b9ca4c3d879a06"
+    }
+  ]
+}
