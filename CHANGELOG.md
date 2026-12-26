@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.10](https://github.com/dcc-mcp/dcc-mcp-wwise/compare/v0.1.9...v0.1.10) (2026-12-26)
+
+
+### Documentation
+
+* refresh the generated DCC Buddy host matrix pointer ([#51](https://github.com/dcc-mcp/dcc-mcp-wwise/issues/51)) ([4f86d48](https://github.com/dcc-mcp/dcc-mcp-wwise/commit/4f86d487a9c0cf995c3930f778fc973b38d1a112))
+
 ## [0.1.9](https://github.com/dcc-mcp/dcc-mcp-wwise/compare/v0.1.8...v0.1.9) (2026-12-12)
 
 
